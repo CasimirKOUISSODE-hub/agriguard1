@@ -1,0 +1,867 @@
+/* =========================================================
+   AGRIGUARD - FEUILLE DE STYLE COMMUNE (ACCUEIL + SCANNER)
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. BASE
+   --------------------------------------------------------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    background: #f7f9f6;
+    color: #26332a;
+    font-size: 22px;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+ul {
+    list-style-position: inside;
+}
+
+
+/* ---------------------------------------------------------
+   2. VARIABLES DE COULEUR
+   --------------------------------------------------------- */
+
+:root {
+    --green: #237a3b;
+    --green-dark: #16512a;
+    --green-light: #e7f2e9;
+
+    --text: #26332a;
+    --text-light: #58665c;
+
+    --white: #ffffff;
+    --border: #d7e2d9;
+
+    --warning-bg: #fbf3d9;
+    --danger-bg: #fbe6e6;
+
+    --radius: 10px;
+    --container: 1140px;
+}
+
+
+/* ---------------------------------------------------------
+   3. CONTENEUR GENERAL
+   --------------------------------------------------------- */
+
+.container {
+    width: min(92%, var(--container));
+    margin: 0 auto;
+}
+
+
+/* ---------------------------------------------------------
+   4. EN-TETE ET NAVIGATION (commun aux deux pages)
+   --------------------------------------------------------- */
+
+.site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.site-header .container {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    font-weight: bold;
+    font-size: 26px;
+    color: var(--green-dark);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    font-size: 19px;
+    color: var(--text);
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+.nav-button {
+    background: var(--green);
+    color: var(--white);
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.nav-button:hover {
+    background: var(--green-dark);
+}
+
+.nav-login {
+    color: var(--green-dark);
+    padding: 10px 18px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.nav-login:hover {
+    border-color: var(--green);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* ---------------------------------------------------------
+   5. BOUTONS
+   --------------------------------------------------------- */
+
+.btn {
+    display: inline-block;
+    min-height: 54px;
+    padding: 13px 26px;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1.3;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--green-dark);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--green-dark);
+    border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--green);
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+
+/* ---------------------------------------------------------
+   6. EN-TETE DE PAGE (hero, intro scanner)
+   --------------------------------------------------------- */
+
+.hero {
+    background: var(--green-light);
+    padding: 70px 0;
+}
+
+.hero-content {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 4.5vw, 52px);
+    line-height: 1.2;
+    color: var(--green-dark);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 22px;
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.hero-note {
+    font-size: 18px;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+
+/* ---------------------------------------------------------
+   7. SECTIONS GENERALES
+   --------------------------------------------------------- */
+
+section {
+    padding: 60px 0;
+}
+
+.section-title {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.section-title h2 {
+    font-size: clamp(30px, 3.5vw, 40px);
+    color: var(--green-dark);
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    font-size: 20px;
+    color: var(--text-light);
+}
+
+.section-alt {
+    background: var(--white);
+}
+
+
+/* ---------------------------------------------------------
+   8. GRILLES DE CARTES
+   --------------------------------------------------------- */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card-grid.cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+
+.card h3 {
+    font-size: 25px;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 19px;
+    color: var(--text-light);
+}
+
+.card ul {
+    padding-left: 20px;
+    margin-top: 8px;
+}
+
+.card li {
+    font-size: 18px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.card .step-number {
+    display: inline-block;
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    text-align: center;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--white);
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.card-grid.centered {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.card-grid.centered .card {
+    text-align: center;
+}
+
+
+/* ---------------------------------------------------------
+   9. A PROPOS
+   --------------------------------------------------------- */
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-layout img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.about-text h2 {
+    font-size: 36px;
+    color: var(--green-dark);
+    margin-bottom: 16px;
+}
+
+.about-text p {
+    font-size: 20px;
+    color: var(--text-light);
+    margin-bottom: 16px;
+}
+
+.about-note {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    padding: 18px 20px;
+    border-radius: var(--radius);
+}
+
+.about-note strong {
+    display: block;
+    font-size: 21px;
+    color: var(--green-dark);
+    margin-bottom: 5px;
+}
+
+
+/* ---------------------------------------------------------
+   10. APPEL A L'ACTION FINAL
+   --------------------------------------------------------- */
+
+.cta-box {
+    background: var(--green);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.cta-box h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.cta-box p {
+    font-size: 20px;
+    color: #e6f2e8;
+}
+
+.cta-box .btn-primary {
+    background: var(--white);
+    color: var(--green-dark);
+}
+
+.cta-box .btn-primary:hover {
+    background: #edf5ee;
+}
+
+
+/* ---------------------------------------------------------
+   11. PIED DE PAGE
+   --------------------------------------------------------- */
+
+.site-footer {
+    background: #17301d;
+    color: #d7e2d9;
+    padding: 50px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-grid .brand {
+    color: var(--white);
+}
+
+.footer-grid h3 {
+    font-size: 21px;
+    color: var(--white);
+    margin-bottom: 10px;
+}
+
+.footer-grid a {
+    display: block;
+    font-size: 18px;
+    color: #c4d3c7;
+    margin-bottom: 8px;
+}
+
+.footer-grid a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 18px;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* ---------------------------------------------------------
+   12. PAGE SCANNER - CHOIX DE LA METHODE
+   --------------------------------------------------------- */
+
+.scanner-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 35px;
+    max-width: 950px;
+    margin: 0 auto 30px;
+}
+
+.scanner-card h2 {
+    font-size: 26px;
+    color: var(--green-dark);
+    margin-bottom: 5px;
+}
+
+.scanner-card > p {
+    font-size: 19px;
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+.scanner-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.scanner-option {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+}
+
+.scanner-option h3 {
+    font-size: 23px;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+}
+
+.scanner-option p {
+    font-size: 18px;
+    color: var(--text-light);
+    margin-bottom: 18px;
+}
+
+
+/* ---------------------------------------------------------
+   13. CAMERA ET PREVISUALISATION
+   --------------------------------------------------------- */
+
+.camera-block,
+.preview-block {
+    display: none;
+    max-width: 900px;
+    margin: 25px auto;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.camera-block.show,
+.preview-block.show {
+    display: block;
+}
+
+.camera-block h3 {
+    font-size: 22px;
+    color: var(--green-dark);
+    margin-bottom: 5px;
+}
+
+.camera-block p {
+    font-size: 18px;
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+#camera {
+    width: 100%;
+    max-height: 550px;
+    background: #111;
+    border-radius: var(--radius);
+}
+
+.camera-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.camera-actions .btn {
+    flex: 1;
+}
+
+.preview-block img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    background: #f0f2f0;
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+}
+
+
+/* ---------------------------------------------------------
+   14. BOUTON D'ANALYSE
+   --------------------------------------------------------- */
+
+.btn-analyse {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto 0;
+    padding: 18px;
+    background: #a9b6ab;
+    color: var(--white);
+    font-size: 22px;
+    font-weight: bold;
+    border: none;
+    border-radius: var(--radius);
+    cursor: not-allowed;
+}
+
+.btn-analyse.ready {
+    background: var(--green);
+    cursor: pointer;
+}
+
+.btn-analyse.ready:hover {
+    background: var(--green-dark);
+}
+
+
+/* ---------------------------------------------------------
+   15. CONSEILS PHOTO
+   --------------------------------------------------------- */
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.tips-grid p {
+    font-size: 18px;
+    color: var(--text-light);
+}
+
+
+/* ---------------------------------------------------------
+   16. MESSAGES (information, avertissement, erreur)
+   --------------------------------------------------------- */
+
+.notice {
+    max-width: 950px;
+    margin: 0 auto 25px;
+    padding: 20px 25px;
+    border-radius: var(--radius);
+    font-size: 19px;
+}
+
+.notice-info {
+    background: var(--green-light);
+    border: 1px solid #c7e0cb;
+    color: var(--green-dark);
+}
+
+.notice-warning {
+    background: var(--warning-bg);
+    border: 1px solid #ecd98f;
+    color: #6b551a;
+}
+
+.notice-error {
+    background: var(--danger-bg);
+    border: 1px solid #eeb9b9;
+    color: #8a2424;
+}
+
+.notice strong {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+
+/* ---------------------------------------------------------
+   17. RESULTATS DE L'ANALYSE
+   --------------------------------------------------------- */
+
+.result-block {
+    max-width: 950px;
+    margin: 40px auto 0;
+}
+
+.result-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.result-title h2 {
+    font-size: 32px;
+    color: var(--green-dark);
+}
+
+.culture-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.culture-card img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.culture-card-body {
+    padding: 25px;
+}
+
+.culture-card-body h3 {
+    font-size: 30px;
+    color: var(--green-dark);
+}
+
+.culture-card-body .scientific-name {
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 12px;
+}
+
+.confidence-line {
+    display: flex;
+    justify-content: space-between;
+    background: var(--green-light);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-size: 18px;
+}
+
+.result-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+.result-card h3 {
+    font-size: 24px;
+    color: var(--green-dark);
+    margin-bottom: 8px;
+}
+
+.result-card p {
+    font-size: 19px;
+    color: var(--text-light);
+}
+
+.result-card ul {
+    padding-left: 22px;
+}
+
+.result-card li {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.result-card.recommendation {
+    border-left: 5px solid var(--green);
+}
+
+
+/* ---------------------------------------------------------
+   18. ECRAN DE CHARGEMENT PENDANT L'ANALYSE
+   --------------------------------------------------------- */
+
+.loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(23, 48, 29, 0.92);
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-overlay.show {
+    display: flex;
+}
+
+.loading-box {
+    text-align: center;
+    color: var(--white);
+    max-width: 420px;
+    padding: 0 20px;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 25px;
+    border: 5px solid rgba(255, 255, 255, 0.25);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: tourner 0.9s linear infinite;
+}
+
+@keyframes tourner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-box h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.loading-box p {
+    font-size: 19px;
+    color: #d7e2d9;
+}
+
+.loading-steps {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #a9bcac;
+    letter-spacing: 0.5px;
+}
+
+
+/* ---------------------------------------------------------
+   19. ADAPTATION MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+
+    .main-nav {
+        display: none;
+    }
+
+    .about-layout,
+    .card-grid,
+    .card-grid.cols-4,
+    .card-grid.centered,
+    .scanner-options,
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 19px;
+    }
+
+    .hero {
+        padding: 45px 0;
+    }
+
+    section {
+        padding: 40px 0;
+    }
+
+    .scanner-card {
+        padding: 22px;
+    }
+
+    .cta-box {
+        padding: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
