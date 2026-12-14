@@ -1,2 +1,2 @@
-# agriguard1
+# agriguard
 MVP de notre solution AgriGuard
